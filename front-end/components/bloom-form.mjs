@@ -1,4 +1,4 @@
-import {apiService} from "../index.mjs";
+import { apiService } from "../index.mjs";
 
 /**
  * Create a bloom form component
@@ -26,6 +26,11 @@ async function handleBloomSubmit(event) {
   const originalText = submitButton.textContent;
   const textarea = form.querySelector("textarea");
   const content = textarea.value.trim();
+
+  if (content.length > 280) {
+    alert("Bloom too long!");
+    return;
+  }
 
   try {
     // Make form inert while we call the back end
@@ -55,4 +60,4 @@ function handleTyping(event) {
   counter.textContent = `${textarea.value.length} / ${maxLength}`;
 }
 
-export {createBloomForm, handleBloomSubmit, handleTyping};
+export { createBloomForm, handleBloomSubmit, handleTyping };

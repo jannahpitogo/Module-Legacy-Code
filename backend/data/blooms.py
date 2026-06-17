@@ -6,6 +6,8 @@ from typing import Any, Dict, List, Optional
 from data.connection import db_cursor
 from data.users import User
 
+max_bloom_length = 280
+
 
 @dataclass
 class Bloom:
@@ -16,6 +18,8 @@ class Bloom:
 
 
 def add_bloom(*, sender: User, content: str) -> Bloom:
+    if len(content) > max_bloom_length:
+        raise ValueError("text shouldn't be more than 280 characters")
     hashtags = [word[1:] for word in content.split(" ") if word.startswith("#")]
 
     now = datetime.datetime.now(tz=datetime.UTC)
