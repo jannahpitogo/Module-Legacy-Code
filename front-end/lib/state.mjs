@@ -25,7 +25,9 @@ const state = {
       this[key] = value;
     }
     this._persistState();
-    document.dispatchEvent(new CustomEvent("state-change", {detail: {state}}));
+    document.dispatchEvent(
+      new CustomEvent("state-change", { detail: { state } }),
+    );
   },
 
   // Cache the current state in localStorage
@@ -66,4 +68,16 @@ const state = {
   },
 };
 
-export {state};
+function hasCurrentUserRebloomed(bloomId) {
+  const currentUserProfile = state.profiles.find(
+    (profile) => profile.username === state.currentUser,
+  );
+
+  return (
+    currentUserProfile?.recent_blooms?.some(
+      (rebloom) => rebloom.rebloom_of === bloomId,
+    ) ?? false
+  );
+}
+
+export { state, hasCurrentUserRebloomed };
