@@ -167,6 +167,26 @@ def send_bloom():
     )
 
 
+@jwt_required()
+def rebloom(id_str):
+    try:
+        bloom_id = int(id_str)
+    except ValueError:
+        return make_response((f"Invalid bloom id", 400))
+
+    original_bloom = blooms.get_bloom(bloom_id)
+    if original_bloom is None:
+        return make_response((f"Bloom not found", 404))
+
+    rebloom = blooms.add_rebloom(
+        sender=get_current_user(), original_bloom=original_bloom
+    )
+    if rebloom is None:
+        return make_response((f"You have already rebloomed this bloom", 409))
+
+    return jsonify({"success": True, "rebloom": rebloom})
+
+
 def get_bloom(id_str):
     try:
         id_int = int(id_str)

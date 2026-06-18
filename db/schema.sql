@@ -13,6 +13,11 @@ CREATE TABLE blooms (
     send_timestamp TIMESTAMP NOT NULL
 );
 
+CREATE TABLE reblooms (
+    rebloom_id BIGINT NOT NULL PRIMARY KEY REFERENCES blooms(id),
+    original_bloom_id BIGINT NOT NULL REFERENCES blooms(id)
+);
+
 CREATE TABLE follows (
     id SERIAL PRIMARY KEY,
     follower INT NOT NULL REFERENCES users(id),
