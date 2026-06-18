@@ -158,8 +158,11 @@ def send_bloom():
 
     user = get_current_user()
 
-    blooms.add_bloom(sender=user, content=request.json["content"])
-
+    try:
+        blooms.add_bloom(sender=user, content=request.json["content"])
+    except ValueError as error:
+        return make_response((str(error), 400))
+    
     return jsonify(
         {
             "success": True,
